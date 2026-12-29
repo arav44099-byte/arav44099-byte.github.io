@@ -1,7 +1,23 @@
 ﻿let profile;
 const el = (id) => document.getElementById(id);
 const lines = (arr) => Array.isArray(arr) && arr.length ? arr : [];
-function readProfile() { try { return JSON.parse(localStorage.getItem('lw2-profile')) || window.DEFAULT_PROFILE; } catch { return window.DEFAULT_PROFILE; } }
+function readProfile() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('lw2-profile')) || {}; } catch { saved = {}; }
+  const base = window.DEFAULT_PROFILE;
+  return {
+    ...base,
+    ...saved,
+    name: saved.name || base.name,
+    headline: saved.headline || base.headline,
+    summary: saved.summary || base.summary,
+    courses: Array.isArray(saved.courses) && saved.courses.length ? saved.courses : base.courses,
+    skills: Array.isArray(saved.skills) ? saved.skills : base.skills,
+    projects: Array.isArray(saved.projects) ? saved.projects : base.projects,
+    languages: Array.isArray(saved.languages) ? saved.languages : base.languages,
+    universityUrl: saved.universityUrl || base.universityUrl
+  };
+}
 function loadProfile() {
   profile = readProfile();
   el('name').textContent = profile.name; el('footer-name').textContent = profile.name;
@@ -20,4 +36,5 @@ function answer(question) {
   return 'I can answer about the courses, skills, projects, and languages recorded in this profile. If a fact is missing, I will say so instead of guessing.';
 }
 loadProfile();
+
 
