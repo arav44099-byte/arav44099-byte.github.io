@@ -19,5 +19,5 @@ function answer(question) {
   if (/language|speak/.test(q)) return profile.languages.length ? `Listed languages: ${profile.languages.join(', ')}.` : 'No language information has been added to the profile.';
   return 'I can answer about the courses, skills, projects, and languages recorded in this profile. If a fact is missing, I will say so instead of guessing.';
 }
-el('chat-form').addEventListener('submit', event => { event.preventDefault(); const input = el('question'); const text = input.value.trim(); if (!text) return; const messages = el('messages'); const user = document.createElement('div'); user.className = 'bubble user'; user.textContent = text; const bot = document.createElement('div'); bot.className = 'bubble bot'; bot.textContent = answer(text); messages.append(user, bot); input.value = ''; messages.scrollTop = messages.scrollHeight; });
 loadProfile();
+
