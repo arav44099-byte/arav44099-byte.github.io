@@ -1,0 +1,4 @@
+﻿const form = document.getElementById('profile-form');
+const status = document.getElementById('save-status');
+try { const profile = JSON.parse(localStorage.getItem('lw2-profile')) || window.DEFAULT_PROFILE; for (const [key, value] of Object.entries(profile)) { const field = form.elements.namedItem(key); if (field) field.value = Array.isArray(value) ? value.join('\n') : value; } } catch {}
+form.addEventListener('submit', event => { event.preventDefault(); const value = Object.fromEntries(new FormData(form)); for (const key of ['courses', 'skills', 'projects', 'languages']) value[key] = value[key].split('\n').map(x => x.trim()).filter(Boolean); try { localStorage.setItem('lw2-profile', JSON.stringify(value)); status.textContent = 'Saved in this browser. Open the profile page to see changes.'; } catch { status.textContent = 'Could not save in this browser.'; } });

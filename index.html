@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arav Khanna | CV assistant</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html">AK<span>.</span></a><nav><a href="#about">About</a><a href="#study">Study</a><a href="#assistant">CV assistant</a><a class="edit-link" href="admin.html">Edit profile</a></nav></header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">PERSONAL PROFILE Â· VILNIUS TECH</p><h1 id="name">Arav Khanna</h1><p id="headline" class="lead"></p><a class="primary" href="#assistant">Ask the CV assistant <span>â†—</span></a></div>
+      <div class="hero-mark" aria-hidden="true"><span>AI</span><i></i><b></b></div>
+    </section>
+    <section id="about" class="section about"><div class="section-label">01 / ABOUT</div><div><h2>A student profile, grounded in the available course record.</h2><p id="summary"></p><p class="note">Only confirmed study information is shown. Personal skills, projects, languages, and achievements can be added in the profile editor.</p></div></section>
+    <section id="study" class="section study"><div class="section-label">02 / STUDY</div><div><h2>Coursework</h2><div id="courses" class="course-grid"></div><p class="source-line">University programme information: <a id="university-link" target="_blank" rel="noreferrer">VILNIUS TECH</a></p></div></section>
+    <section id="assistant" class="section assistant"><div class="section-label">03 / ASSISTANT</div><div class="assistant-panel"><div><p class="eyebrow">CV QUESTION ASSISTANT</p><h2>Ask about the profile</h2><p>This local prototype answers from the confirmed profile data. The hosted AI chatbot URL can be connected here after account setup.</p><div id="hosted-link"></div></div><div class="chatbox"><div id="messages" class="messages" aria-live="polite"><div class="bubble bot">Hi. Ask me about the courses listed on this profile.</div></div><form id="chat-form"><input id="question" autocomplete="off" placeholder="Ask a questionâ€¦" aria-label="Ask a question"><button type="submit" aria-label="Send question">âžœ</button></form></div></div></section>
+  </main>
+  <footer><span id="footer-name">Arav Khanna</span><span>LW2 Â· Integrating the virtual answer assistant</span></footer>
+  <script src="profile-data.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
+
+
