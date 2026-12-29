@@ -1,4 +1,4 @@
-﻿let profile;
+let profile;
 const el = (id) => document.getElementById(id);
 const lines = (arr) => Array.isArray(arr) && arr.length ? arr : [];
 function readProfile() {
@@ -11,7 +11,7 @@ function readProfile() {
     name: saved.name || base.name,
     headline: saved.headline || base.headline,
     summary: saved.summary || base.summary,
-    courses: Array.isArray(saved.courses) && saved.courses.length ? saved.courses : base.courses,
+    courses: [...new Set([...(base.courses || []), ...(Array.isArray(saved.courses) ? saved.courses : [])])],
     skills: Array.isArray(saved.skills) ? saved.skills : base.skills,
     projects: Array.isArray(saved.projects) ? saved.projects : base.projects,
     languages: Array.isArray(saved.languages) ? saved.languages : base.languages,
